@@ -29,23 +29,29 @@
   function stamp(x, fallback) {
     return typeof x === 'string' && x.length < 40 && Number.isFinite(Date.parse(x)) ? new Date(x).toISOString() : fallback;
   }
-  function items(rows, kind) {
-    if (!Array.isArray(rows) || rows.length > MAX_ITEMS) throw Error('Expected a bounded list of Steam games.');
+  function boundedItems(lists, kind) {
     const seen = new Map();
-    for (const raw of rows) {
-      const r = object(raw) ? raw : { appid: raw };
-      const id = appid(r.appid);
-      const item = { appid: id };
-      if (kind === 'owned') {
-        item.playtimeMinutes = integer(r.playtimeMinutes ?? r.playtime_forever);
-        item.lastPlayed = integer(r.lastPlayed ?? r.rtime_last_played, 10000000000);
-      } else if (kind === 'wishlist') {
-        item.priority = integer(r.priority);
-        item.addedAt = integer(r.addedAt ?? r.date_added, 10000000000);
+    for (const rows of lists) {
+      if (!Array.isArray(rows) || rows.length > MAX_ITEMS) throw Error('Expected a bounded list of Steam games.');
+      for (const raw of rows) {
+        const r = object(raw) ? raw : { appid: raw };
+        const id = appid(r.appid);
+        const item = { appid: id };
+        if (kind === 'owned') {
+          item.playtimeMinutes = integer(r.playtimeMinutes ?? r.playtime_forever);
+          item.lastPlayed = integer(r.lastPlayed ?? r.rtime_last_played, 10000000000);
+        } else if (kind === 'wishlist') {
+          item.priority = integer(r.priority);
+          item.addedAt = integer(r.addedAt ?? r.date_added, 10000000000);
+        }
+        seen.set(id, item);
+        if (seen.size > MAX_ITEMS) throw Error('Expected a bounded list of Steam games.');
       }
-      seen.set(id, item);
     }
     return [...seen.values()].sort((a, b) => a.appid - b.appid);
+  }
+  function items(rows, kind) {
+    return boundedItems([rows], kind);
   }
   function ownedResponse(raw, checkedAt = new Date().toISOString()) {
     const r = raw?.response;
@@ -123,7 +129,7 @@
       if (next[key].status !== 'ok' && previous[key]?.status === 'ok')
         out[key] = { ...previous[key], stale: true, lastAttemptAt: next.updatedAt, message: next[key].message || 'Refresh unavailable; showing the previous snapshot.' };
       else if (next[key].status === 'ok' && !next[key].complete && previous[key]?.status === 'ok')
-        out[key] = { ...next[key], complete: false, items: items([...previous[key].items, ...next[key].items], key) };
+        out[key] = { ...next[key], complete: false, items: boundedItems([previous[key].items, next[key].items], key) };
     }
     return out;
   }
