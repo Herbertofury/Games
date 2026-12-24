@@ -1,0 +1,33 @@
+name: Party artwork repair checks
+on:
+  pull_request:
+    paths:
+      - 'data/party-media.json'
+      - 'data/party-media-receipt.json'
+      - 'scripts/party_image_repair_qa.py'
+      - '.github/workflows/party-image-repair.yml'
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build from committed canonical snapshots
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python scripts/build.py
+          python -m unittest discover -s tests -p 'test_party.py'
+      - name: Install Chromium
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Verify exact repaired source artwork and actual browser decode
+        run: python scripts/party_image_repair_qa.py
