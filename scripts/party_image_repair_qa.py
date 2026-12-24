@@ -9,6 +9,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 receipt = json.loads((ROOT / 'data/party-media-receipt.json').read_text(encoding='utf-8'))
 repairs = receipt['imageRepairs']
+platformer_repairs = json.loads((ROOT / 'data/platformers-image-repair-receipt.json').read_text(encoding='utf-8'))['imageRepairs']
+assert not (set(repairs) & set(platformer_repairs)), 'Duplicate artwork receipts'
+repairs = {**repairs, **platformer_repairs}
 catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf-8'))
 games = {g['id']: g for g in catalog['items']}
 assert repairs, 'No repaired artwork receipts'
@@ -20,6 +23,16 @@ for ident, proof in repairs.items():
     assert any(t.get('poster') == proof['image'] for t in game.get('trailers', [])), ident
     assert game['image'] != proof['previousImage'], ident
     rows.append({'id': ident, 'image': proof['image']})
+    if ident in platformer_repairs:
+        # This receipt has two curated gallery references to the replaced hero.
+        # Check the exact indexed references and decode both unique transforms.
+        assert len(proof['urls']) == 3 and proof['urls'][0]['current'] == proof['image'], ident
+        for index, url_proof in zip((0, 7), proof['urls'][1:]):
+            screenshot = game['screenshots'][index]
+            assert screenshot['sourceUrl'] == proof['sourceUrl'], ident
+            assert screenshot['src'] == screenshot['thumbnail'] == url_proof['current'], ident
+            assert screenshot['src'] != url_proof['previous'], ident
+            rows.append({'id': f'{ident}:gallery-{index}', 'image': url_proof['current']})
 
 class ImageOnlyHandler(BaseHTTPRequestHandler):
     def do_GET(self):

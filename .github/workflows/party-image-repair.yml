@@ -4,6 +4,9 @@ on:
     paths:
       - 'data/party-media.json'
       - 'data/party-media-receipt.json'
+      - 'data/platformers-external.json'
+      - 'data/platformers-media-reviewed.json'
+      - 'data/platformers-image-repair-receipt.json'
       - 'scripts/party_image_repair_qa.py'
       - 'tests/test_lounge.py'
       - '.github/workflows/party-image-repair.yml'
