@@ -1,8 +1,30 @@
-import json,pathlib,subprocess,unittest
+import copy,hashlib,json,pathlib,subprocess,unittest
 R=pathlib.Path(__file__).resolve().parents[1]
 class LoungeTests(unittest.TestCase):
  def test_exact_catalog_is_preserved(self):
-  c=json.loads((R/'data/catalog.json').read_text());self.assertEqual(len(c['items']),1853);self.assertEqual(c['build']['datasetHash'],'88eec2bff7c178dae87ed890c35b83001f0e9241f9a8d61acfaa192f763ba794');self.assertEqual(len({g['id'] for g in c['items']}),1853)
+  c=json.loads((R/'data/catalog.json').read_text())
+  rows=c['items']
+  self.assertEqual(len(rows),1853)
+  self.assertEqual(len({g['id'] for g in rows}),1853)
+  digest=lambda items:hashlib.sha256(json.dumps(items,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+  expected='10436666a4113d401bea7bdf237e58289b0a1bf47263fb517d2f16a46cdb285a'
+  self.assertEqual(c['build']['datasetHash'],expected)
+  self.assertEqual(digest(rows),expected)
+  # Preserve the prior whole-catalog seal, permitting only the two proven #18 URL corrections.
+  games=copy.deepcopy(rows)
+  orbitals=next(g for g in games if g['id']=='external:orbitals')
+  previous='https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000098973/4c02a7ceaaacde0b7f51cde1e58b3b575ff2ed94a7c7530e4631b40d0f26413d'
+  current='https://assets.nintendo.com/image/upload/ar_16%3A9%2Cc_lpad%2Cw_1240/b_white/f_auto/q_auto/store/software/switch2/70010000098973/7f550aa4329acbc1b590f952413b4d680caaf054ac49635971ff1234503f554a'
+  source='https://www.nintendo.com/us/store/products/orbitals-switch-2/'
+  receipt=json.loads((R/'data/party-media-receipt.json').read_text())['imageRepairs']['external:orbitals']
+  self.assertEqual((receipt['previousImage'],receipt['image'],receipt['sourceUrl']),(previous,current,source))
+  self.assertEqual((orbitals['primaryUrl'],orbitals['image']),(source,current))
+  trailers=[t for t in orbitals['trailers'] if t.get('poster')==current and t.get('sourceUrl')==source]
+  self.assertEqual(len(trailers),1)
+  orbitals['image']=previous
+  trailers[0]['poster']=previous
+  # The inverse must recover the historical seal across all 1,853 records, not merely the Orbitals row.
+  self.assertEqual(digest(games),'88eec2bff7c178dae87ed890c35b83001f0e9241f9a8d61acfaa192f763ba794')
  def test_all_old_genres_are_intact(self):
   c=json.loads((R/'data/catalog.json').read_text());self.assertEqual(c['build']['hubCounts'],{'Boomer shooters':150,'Couch co-op & party':339,'Metroidvanias':430,'Minecraft-like worlds':82,'Platformers':439,'Real-time strategy':130,'Roguelites':198,'Survival':299})
  def test_number_formatter_equivalence(self):
