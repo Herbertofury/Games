@@ -16,7 +16,7 @@ The publication gate retains every earlier unit and browser suite and adds compl
 
 ```json
 {
-  "checkedAt": "2026-11-14T10:22:17.202148+00:00",
+  "checkedAt": "2026-12-24T16:29:31.379880+00:00",
   "records": 1853,
   "studyRecords": 381,
   "hubCounts": {
@@ -58,7 +58,7 @@ The publication gate retains every earlier unit and browser suite and adds compl
   },
   "artwork": 381,
   "video": 381,
-  "datasetHash": "88eec2bff7c178dae87ed890c35b83001f0e9241f9a8d61acfaa192f763ba794"
+  "datasetHash": "388a4493636d5ede8b60edd959061543f6b77dfafe98941fe12547b5eeba7438"
 }
 ```
 

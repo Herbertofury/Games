@@ -2,337 +2,337 @@ TAP version 13
 # Subtest: Configuration rejects insecure nonlocal and credentialed URLs
 ok 1 - Configuration rejects insecure nonlocal and credentialed URLs
   ---
-  duration_ms: 1.97719
+  duration_ms: 1.192476
   type: 'test'
   ...
 # Subtest: Health contains capabilities, no key, and cache is disabled
 ok 2 - Health contains capabilities, no key, and cache is disabled
   ---
-  duration_ms: 8.104508
+  duration_ms: 8.09932
   type: 'test'
   ...
 # Subtest: Valid OpenID -> one-time PKCE grant -> short-lived scoped session -> independent lists
 ok 3 - Valid OpenID -> one-time PKCE grant -> short-lived scoped session -> independent lists
   ---
-  duration_ms: 15.639564
+  duration_ms: 9.75332
   type: 'test'
   ...
 # Subtest: Callback requires same-browser cookie and correct state
 ok 4 - Callback requires same-browser cookie and correct state
   ---
-  duration_ms: 2.552472
+  duration_ms: 1.365737
   type: 'test'
   ...
 # Subtest: Rejects forged op_endpoint
 ok 5 - Rejects forged op_endpoint
   ---
-  duration_ms: 2.794487
+  duration_ms: 1.523805
   type: 'test'
   ...
 # Subtest: Rejects forged identity
 ok 6 - Rejects forged identity
   ---
-  duration_ms: 5.488967
+  duration_ms: 3.839523
   type: 'test'
   ...
 # Subtest: Rejects forged return_to
 ok 7 - Rejects forged return_to
   ---
-  duration_ms: 2.021934
+  duration_ms: 1.309913
   type: 'test'
   ...
 # Subtest: Rejects forged signed
 ok 8 - Rejects forged signed
   ---
-  duration_ms: 1.569332
+  duration_ms: 1.024213
   type: 'test'
   ...
 # Subtest: Rejects forged response_nonce
 ok 9 - Rejects forged response_nonce
   ---
-  duration_ms: 3.03503
+  duration_ms: 2.306364
   type: 'test'
   ...
 # Subtest: Rejects forged ns
 ok 10 - Rejects forged ns
   ---
-  duration_ms: 1.904914
+  duration_ms: 1.842004
   type: 'test'
   ...
 # Subtest: Invalid Steam signature cannot become a session
 ok 11 - Invalid Steam signature cannot become a session
   ---
-  duration_ms: 1.783214
+  duration_ms: 1.006817
   type: 'test'
   ...
 # Subtest: Duplicate parameters and callback replay are rejected
 ok 12 - Duplicate parameters and callback replay are rejected
   ---
-  duration_ms: 1.673438
+  duration_ms: 1.050932
   type: 'test'
   ...
 # Subtest: Wrong verifier and reused authorization codes fail
 ok 13 - Wrong verifier and reused authorization codes fail
   ---
-  duration_ms: 3.113157
+  duration_ms: 1.947553
   type: 'test'
   ...
 # Subtest: Session is required, expires, and is revoked on logout
 ok 14 - Session is required, expires, and is revoked on logout
   ---
-  duration_ms: 5.777179
+  duration_ms: 3.747544
   type: 'test'
   ...
 # Subtest: Cross-origin POST and wildcard CORS are prohibited
 ok 15 - Cross-origin POST and wildcard CORS are prohibited
   ---
-  duration_ms: 1.439508
+  duration_ms: 0.625622
   type: 'test'
   ...
 # Subtest: Private library does not block an available wishlist
 ok 16 - Private library does not block an available wishlist
   ---
-  duration_ms: 4.243313
+  duration_ms: 2.789732
   type: 'test'
   ...
 # Subtest: Missing operator API key is reported, not solicited from a visitor
 ok 17 - Missing operator API key is reported, not solicited from a visitor
   ---
-  duration_ms: 2.560167
+  duration_ms: 1.165726
   type: 'test'
   ...
 # Subtest: Sync cooldown and storage capacity are bounded
 ok 18 - Sync cooldown and storage capacity are bounded
   ---
-  duration_ms: 3.437437
+  duration_ms: 1.458958
   type: 'test'
   ...
 # Subtest: Network errors never leak API keys or upstream URLs
 ok 19 - Network errors never leak API keys or upstream URLs
   ---
-  duration_ms: 1.813943
+  duration_ms: 1.067017
   type: 'test'
   ...
 # Subtest: JSON request boundary cancels oversized streams before draining them
 ok 20 - JSON request boundary cancels oversized streams before draining them
   ---
-  duration_ms: 1.29164
+  duration_ms: 0.810842
   type: 'test'
   ...
 # Subtest: JSON request byte limit allows exact boundary and counts UTF-8 bytes
 ok 21 - JSON request byte limit allows exact boundary and counts UTF-8 bytes
   ---
-  duration_ms: 0.869155
+  duration_ms: 0.546974
   type: 'test'
   ...
 # Subtest: Bounded JSON decoding preserves UTF-8 BOM handling across chunks
 ok 22 - Bounded JSON decoding preserves UTF-8 BOM handling across chunks
   ---
-  duration_ms: 0.9302
+  duration_ms: 0.525431
   type: 'test'
   ...
 # Subtest: obsolete exchange failure cannot clear a newer sign-in
 ok 23 - obsolete exchange failure cannot clear a newer sign-in
   ---
-  duration_ms: 2.232179
+  duration_ms: 1.689355
   type: 'test'
   ...
 # Subtest: failure after disconnect cannot replace cleared feedback
 ok 24 - failure after disconnect cannot replace cleared feedback
   ---
-  duration_ms: 0.755402
+  duration_ms: 0.479292
   type: 'test'
   ...
 # Subtest: current exchange failure still clears its flow and reports error
 ok 25 - current exchange failure still clears its flow and reports error
   ---
-  duration_ms: 0.915102
+  duration_ms: 0.480975
   type: 'test'
   ...
 # Subtest: obsolete exchange success remains ignored
 ok 26 - obsolete exchange success remains ignored
   ---
-  duration_ms: 2.674742
+  duration_ms: 1.064974
   type: 'test'
   ...
 # Subtest: Signed-out Steam data is rejected even when it has cached IDs
 ok 27 - Signed-out Steam data is rejected even when it has cached IDs
   ---
-  duration_ms: 4.097789
+  duration_ms: 1.911349
   type: 'test'
   ...
 # Subtest: GameSync stable keys and source IDs remain usable without platformId
 ok 28 - GameSync stable keys and source IDs remain usable without platformId
   ---
-  duration_ms: 0.787752
+  duration_ms: 0.473764
   type: 'test'
   ...
 # Subtest: Official widget is created only by explicit trusted click and never pretends to sync
 ok 29 - Official widget is created only by explicit trusted click and never pretends to sync
   ---
-  duration_ms: 0.623553
+  duration_ms: 0.337258
   type: 'test'
   ...
 # Subtest: AppIDs are exact unsigned integers; SteamIDs are not rounded numbers
 ok 30 - AppIDs are exact unsigned integers; SteamIDs are not rounded numbers
   ---
-  duration_ms: 2.077549
+  duration_ms: 1.015319
   type: 'test'
   ...
 # Subtest: Missing/private owned data is not an empty library
 ok 31 - Missing/private owned data is not an empty library
   ---
-  duration_ms: 0.952443
+  duration_ms: 0.592052
   type: 'test'
   ...
 # Subtest: Wishlist must be explicit, including a confirmed empty array
 ok 32 - Wishlist must be explicit, including a confirmed empty array
   ---
-  duration_ms: 1.201851
+  duration_ms: 10.617302
   type: 'test'
   ...
 # Subtest: Privacy failure preserves same-account last good data and dates
 ok 33 - Privacy failure preserves same-account last good data and dates
   ---
-  duration_ms: 2.09414
+  duration_ms: 1.452698
   type: 'test'
   ...
 # Subtest: Account switch never mixes another account library
 ok 34 - Account switch never mixes another account library
   ---
-  duration_ms: 0.32408
+  duration_ms: 0.209065
   type: 'test'
   ...
 # Subtest: Local import cannot authenticate, persist credentials or overwrite private notes
 ok 35 - Local import cannot authenticate, persist credentials or overwrite private notes
   ---
-  duration_ms: 0.637118
+  duration_ms: 0.389817
   type: 'test'
   ...
 # Subtest: Steam browser export handles owned and wishlist separately, without inventing playtime
 ok 36 - Steam browser export handles owned and wishlist separately, without inventing playtime
   ---
-  duration_ms: 0.412356
+  duration_ms: 0.244628
   type: 'test'
   ...
 # Subtest: GameSync records are tracked, not licenses, unless explicitly marked
 ok 37 - GameSync records are tracked, not licenses, unless explicitly marked
   ---
-  duration_ms: 0.546769
+  duration_ms: 0.403878
   type: 'test'
   ...
 # Subtest: Unknown playtime is not zero and non-Steam titles are not guessed
 ok 38 - Unknown playtime is not zero and non-Steam titles are not guessed
   ---
-  duration_ms: 0.81859
+  duration_ms: 0.407193
   type: 'test'
   ...
 # Subtest: Partial import merges membership without claiming completeness
 ok 39 - Partial import merges membership without claiming completeness
   ---
-  duration_ms: 0.767303
+  duration_ms: 0.467715
   type: 'test'
   ...
 # Subtest: Malformed imports fail atomically; bad JSON fields are bounded
 ok 40 - Malformed imports fail atomically; bad JSON fields are bounded
   ---
-  duration_ms: 0.954716
+  duration_ms: 0.542727
   type: 'test'
   ...
 # Subtest: Unbound imports are replacements, not guessed same-account merges
 ok 41 - Unbound imports are replacements, not guessed same-account merges
   ---
-  duration_ms: 0.444786
+  duration_ms: 0.250577
   type: 'test'
   ...
 # Subtest: Automatic refresh requires active visible online consented session
 ok 42 - Automatic refresh requires active visible online consented session
   ---
-  duration_ms: 1.432475
+  duration_ms: 0.726003
   type: 'test'
   ...
 # Subtest: Return refresh waits beyond backend cooldown and periodic refresh is bounded
 ok 43 - Return refresh waits beyond backend cooldown and periodic refresh is bounded
   ---
-  duration_ms: 0.551467
+  duration_ms: 0.178999
   type: 'test'
   ...
 # Subtest: Repeated focus and timer events cannot dispatch while busy
 ok 44 - Repeated focus and timer events cannot dispatch while busy
   ---
-  duration_ms: 0.343246
+  duration_ms: 0.096957
   type: 'test'
   ...
 # Subtest: Failure backoff grows and remains capped; success resets it
 ok 45 - Failure backoff grows and remains capped; success resets it
   ---
-  duration_ms: 0.3723
+  duration_ms: 0.129435
   type: 'test'
   ...
 # Subtest: New account resets old scheduling; offline and hidden time make no requests
 ok 46 - New account resets old scheduling; offline and hidden time make no requests
   ---
-  duration_ms: 0.282311
+  duration_ms: 0.083156
   type: 'test'
   ...
 # Subtest: Over-limit response cancels before consuming the whole source and releases lock
 ok 47 - Over-limit response cancels before consuming the whole source and releases lock
   ---
-  duration_ms: 10.347999
+  duration_ms: 4.153556
   type: 'test'
   ...
 # Subtest: Exact limit accepted; UTF-8 characters and BOM survive arbitrary chunks like Response.text
 ok 48 - Exact limit accepted; UTF-8 characters and BOM survive arbitrary chunks like Response.text
   ---
-  duration_ms: 39.919503
+  duration_ms: 17.316352
   type: 'test'
   ...
 # Subtest: Limit counts bytes, not UTF-16 string length
 ok 49 - Limit counts bytes, not UTF-16 string length
   ---
-  duration_ms: 0.882299
+  duration_ms: 0.570189
   type: 'test'
   ...
 # Subtest: Cancellation error cannot mask oversized-response diagnosis
 ok 50 - Cancellation error cannot mask oversized-response diagnosis
   ---
-  duration_ms: 0.36149
+  duration_ms: 0.223918
   type: 'test'
   ...
 # Subtest: Network failure releases lock and is not converted to success
 ok 51 - Network failure releases lock and is not converted to success
   ---
-  duration_ms: 0.450257
+  duration_ms: 0.220082
   type: 'test'
   ...
 # Subtest: Empty body, zero limit and invalid limits handled explicitly
 ok 52 - Empty body, zero limit and invalid limits handled explicitly
   ---
-  duration_ms: 1.28671
+  duration_ms: 0.741848
   type: 'test'
   ...
 # Subtest: Wishlist module is an official-page handoff, not an undocumented write client
 ok 53 - Wishlist module is an official-page handoff, not an undocumented write client
   ---
-  duration_ms: 1.530851
+  duration_ms: 0.907327
   type: 'test'
   ...
 # Subtest: Actions require an exact Steam AppID and avoid opener access
 ok 54 - Actions require an exact Steam AppID and avoid opener access
   ---
-  duration_ms: 0.193634
+  duration_ms: 0.131017
   type: 'test'
   ...
 # Subtest: Wishlist handoff never pretends a remote write succeeded
 ok 55 - Wishlist handoff never pretends a remote write succeeded
   ---
-  duration_ms: 0.202942
+  duration_ms: 0.107061
   type: 'test'
   ...
 # Subtest: Unreviewed cookie-based extension is excluded from this revision
 ok 56 - Unreviewed cookie-based extension is excluded from this revision
   ---
-  duration_ms: 0.253046
+  duration_ms: 0.153331
   type: 'test'
   ...
 1..56
@@ -343,4 +343,4 @@ ok 56 - Unreviewed cookie-based extension is excluded from this revision
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 285.333457
+# duration_ms 199.225458

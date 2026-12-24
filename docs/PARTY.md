@@ -20,7 +20,7 @@ Wiki pages: Couch-Coop-and-Party, Party-Media, Party-Player-Guide, Party-Two-Pla
 
 ```json
 {
-  "checkedAt": "2026-11-14T10:22:17.694920+00:00",
+  "checkedAt": "2026-12-24T16:29:31.691260+00:00",
   "records": 1853,
   "partyRecords": 339,
   "collections": 23,
@@ -169,7 +169,7 @@ Wiki pages: Couch-Coop-and-Party, Party-Media, Party-Player-Guide, Party-Two-Pla
       "state": "not-promoted"
     }
   ],
-  "datasetHash": "88eec2bff7c178dae87ed890c35b83001f0e9241f9a8d61acfaa192f763ba794"
+  "datasetHash": "388a4493636d5ede8b60edd959061543f6b77dfafe98941fe12547b5eeba7438"
 }
 ```
 

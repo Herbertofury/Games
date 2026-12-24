@@ -2283,7 +2283,7 @@ Mario Party™ Superstars for Nintendo Switch - Nintendo Official Site Skip to m
 <tr>
 <td width="33%" valign="top">
 
-[![Orbitals](https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000098973/4c02a7ceaaacde0b7f51cde1e58b3b575ff2ed94a7c7530e4631b40d0f26413d)](Game-external-orbitals-Orbitals)
+[![Orbitals](https://assets.nintendo.com/image/upload/ar_16%3A9%2Cc_lpad%2Cw_1240/b_white/f_auto/q_auto/store/software/switch2/70010000098973/7f550aa4329acbc1b590f952413b4d680caaf054ac49635971ff1234503f554a)](Game-external-orbitals-Orbitals)
 
 **[Orbitals](Game-external-orbitals-Orbitals)**
 

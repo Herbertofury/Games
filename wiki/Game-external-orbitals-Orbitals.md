@@ -1,6 +1,6 @@
 # Orbitals
 
-![Orbitals official artwork](https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000098973/4c02a7ceaaacde0b7f51cde1e58b3b575ff2ed94a7c7530e4631b40d0f26413d)
+![Orbitals official artwork](https://assets.nintendo.com/image/upload/ar_16%3A9%2Cc_lpad%2Cw_1240/b_white/f_auto/q_auto/store/software/switch2/70010000098973/7f550aa4329acbc1b590f952413b4d680caaf054ac49635971ff1234503f554a)
 
 **[Open official page](https://www.nintendo.com/us/store/products/orbitals-switch-2/)** · **[Watch trailers and open gallery](https://herbertofury.github.io/Games/#game=external%3Aorbitals)** · [Roguelites](Roguelites)
 

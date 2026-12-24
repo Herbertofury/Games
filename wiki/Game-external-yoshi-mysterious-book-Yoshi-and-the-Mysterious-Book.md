@@ -1,6 +1,6 @@
 # Yoshi and the Mysterious Book
 
-![Yoshi and the Mysterious Book official artwork](https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000119859/74720e9755d3cc39e312e33d6c985a815ed352217cbcdeeaeabb98387767c82f)
+![Yoshi and the Mysterious Book official artwork](https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000119859/d2b11f86775f1c75383f6ac30aa63ca8b2ee2f70f5d977aed0216b7b299f1ce2)
 
 **[Open official page](https://www.nintendo.com/us/store/products/yoshi-and-the-mysterious-book-switch-2/)** · **[Watch trailers and open gallery](https://herbertofury.github.io/Games/#game=external%3Ayoshi-mysterious-book)** · [Platformers](Platformers)
 
@@ -38,7 +38,7 @@ The interactive library plays compatible videos in-page. GitHub wiki links open 
 
 > Video belongs to the exact product slug shown in the source; no recommendation-carousel footage is substituted.
 
-![Yoshi™ and the Mysterious Book 1](https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000119859/74720e9755d3cc39e312e33d6c985a815ed352217cbcdeeaeabb98387767c82f)
+![Yoshi™ and the Mysterious Book 1](https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000119859/d2b11f86775f1c75383f6ac30aa63ca8b2ee2f70f5d977aed0216b7b299f1ce2)
 
 ![Yoshi™ and the Mysterious Book 5](https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000119859/b85301d5f8074b6db36ba928328807c7467ddde8badc7ed51aa311a430d567ee)
 
@@ -52,7 +52,7 @@ The interactive library plays compatible videos in-page. GitHub wiki links open 
 
 ![Yoshi™ and the Mysterious Book 10](https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000119859/832b9b2dc9a5fda1252d9247c9aa7b3db28ba7712dd2f4b3a226bc9eba54e717)
 
-![Yoshi™ and the Mysterious Book 1](https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch2/70010000119859/74720e9755d3cc39e312e33d6c985a815ed352217cbcdeeaeabb98387767c82f)
+![Yoshi™ and the Mysterious Book 1](https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch2/70010000119859/d2b11f86775f1c75383f6ac30aa63ca8b2ee2f70f5d977aed0216b7b299f1ce2)
 
 ## Sources and evidence
 

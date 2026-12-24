@@ -4846,7 +4846,7 @@ Characterful worlds and accessible entry routes without assuming that optional c
 
 ### [Yoshi and the Mysterious Book](Game-external-yoshi-mysterious-book-Yoshi-and-the-Mysterious-Book)
 
-[![Yoshi and the Mysterious Book](https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000119859/74720e9755d3cc39e312e33d6c985a815ed352217cbcdeeaeabb98387767c82f)](https://www.nintendo.com/us/store/products/yoshi-and-the-mysterious-book-switch-2/)
+[![Yoshi and the Mysterious Book](https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000119859/d2b11f86775f1c75383f6ac30aa63ca8b2ee2f70f5d977aed0216b7b299f1ce2)](https://www.nintendo.com/us/store/products/yoshi-and-the-mysterious-book-switch-2/)
 
 A current discovery-led direction for Yoshi: observe and experiment with creatures inside a storybook rather than approaching every screen as a pure speed test.
 
