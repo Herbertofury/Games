@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "imageRepairs": {
+    "external:yoshi-mysterious-book": {
+      "sourceUrl": "https://www.nintendo.com/us/store/products/yoshi-and-the-mysterious-book-switch-2/",
+      "productName": "Yoshi and the Mysterious Book",
+      "productId": "70010000119859",
+      "edition": "Nintendo Switch 2",
+      "checkedAt": "2026-12-24",
+      "failedRun": "https://github.com/Herbertofury/Games/actions/runs/51621072245/job/159556759462",
+      "qaArtifact": 17782449191,
+      "previousImage": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000119859/74720e9755d3cc39e312e33d6c985a815ed352217cbcdeeaeabb98387767c82f",
+      "image": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000119859/d2b11f86775f1c75383f6ac30aa63ca8b2ee2f70f5d977aed0216b7b299f1ce2",
+      "previousAssetAbsentFromCurrentProduct": true,
+      "sourceProof": "Current official exact-product page HTTP 200 lists new asset in og:image and both exact gallery transform URLs; all old transform HEAD requests 404, all new HEAD requests 200. No artwork bytes, trailers or audio downloaded for this preflight; hosted real artwork-only decode required.",
+      "urls": [
+        {
+          "previous": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000119859/74720e9755d3cc39e312e33d6c985a815ed352217cbcdeeaeabb98387767c82f",
+          "current": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000119859/d2b11f86775f1c75383f6ac30aa63ca8b2ee2f70f5d977aed0216b7b299f1ce2",
+          "previousHeadStatus": 404,
+          "currentHeadStatus": 200,
+          "contentType": "image/jpeg",
+          "contentLength": 336829,
+          "fields": [
+            "image",
+            "trailers[0].poster"
+          ]
+        },
+        {
+          "previous": "https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000119859/74720e9755d3cc39e312e33d6c985a815ed352217cbcdeeaeabb98387767c82f",
+          "current": "https://assets.nintendo.com/image/upload/ar_16:9,b_auto:border,c_lpad/b_white/f_auto/q_auto/dpr_2.0/store/software/switch2/70010000119859/d2b11f86775f1c75383f6ac30aa63ca8b2ee2f70f5d977aed0216b7b299f1ce2",
+          "previousHeadStatus": 404,
+          "currentHeadStatus": 200,
+          "contentType": "image/jpeg",
+          "contentLength": 196116,
+          "fields": [
+            "screenshots[0].src",
+            "screenshots[0].thumbnail"
+          ]
+        },
+        {
+          "previous": "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch2/70010000119859/74720e9755d3cc39e312e33d6c985a815ed352217cbcdeeaeabb98387767c82f",
+          "current": "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch2/70010000119859/d2b11f86775f1c75383f6ac30aa63ca8b2ee2f70f5d977aed0216b7b299f1ce2",
+          "previousHeadStatus": 404,
+          "currentHeadStatus": 200,
+          "contentType": "image/jpeg",
+          "contentLength": 118993,
+          "fields": [
+            "screenshots[7].src",
+            "screenshots[7].thumbnail"
+          ]
+        }
+      ]
+    }
+  }
+}
