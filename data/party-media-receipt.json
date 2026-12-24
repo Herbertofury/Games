@@ -371,5 +371,32 @@
       "video": "H1Lo7PlTGBk",
       "reason": "('external:supertuxkart', 'SuperTuxKart')"
     }
-  ]
+  ],
+  "imageRepairs": {
+    "external:orbitals": {
+      "checkedAt": "2026-12-24T15:50:19Z",
+      "sourceUrl": "https://www.nintendo.com/us/store/products/orbitals-switch-2/",
+      "productName": "Orbitals",
+      "edition": "Nintendo Switch 2",
+      "productId": "70010000098973",
+      "previousImage": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch2/70010000098973/4c02a7ceaaacde0b7f51cde1e58b3b575ff2ed94a7c7530e4631b40d0f26413d",
+      "previousHttpStatus": 404,
+      "failedRun": "https://github.com/Herbertofury/Games/actions/runs/51616373069/job/159540970594",
+      "image": "https://assets.nintendo.com/image/upload/ar_16%3A9%2Cc_lpad%2Cw_1240/b_white/f_auto/q_auto/store/software/switch2/70010000098973/7f550aa4329acbc1b590f952413b4d680caaf054ac49635971ff1234503f554a",
+      "providerHttpStatus": 200,
+      "contentType": "image/avif",
+      "bytes": 88477,
+      "sha256": "67be55815d6540c46b384fab678ac6639ded8747871b1908c8058a8a02dd815d",
+      "decodedDimensions": [
+        1240,
+        698
+      ],
+      "browserDecode": {
+        "complete": true,
+        "naturalWidth": 1240,
+        "naturalHeight": 698
+      },
+      "scope": "Current first-gallery hero artwork on the exact official Nintendo product page; the historical trailer source and playback receipt are unchanged."
+    }
+  }
 }
