@@ -60,3 +60,49 @@ test('Unbound imports are replacements, not guessed same-account merges',()=>{
  const next=M.importSnapshot({games:{one:{platform:'steam',platformId:'3',owned:true}}});
  assert.deepEqual(M.merge(old,next).owned.items.map(x=>x.appid),[3]);
 });
+
+
+test('Same-account partial refresh permits overlapping inputs up to the unique membership cap',()=>{
+ const oldIds=Array.from({length:30000},(_,i)=>({appid:i+1,playtimeMinutes:7}));
+ const latestIds=Array.from({length:30000},(_,i)=>({appid:i+20001,playtimeMinutes:i===0?0:null}));
+ const old=base({owned:ok(oldIds),wishlist:ok(oldIds)});
+ const next=base({owned:{...ok(latestIds),complete:false},wishlist:{...ok(latestIds.map(x=>({appid:x.appid,priority:x.appid===20001?3:null}))),complete:false}});
+ const before=JSON.stringify(old),nextBefore=JSON.stringify(next);
+ const merged=M.merge(old,next);
+ for(const kind of ['owned','wishlist']){
+  assert.equal(merged[kind].complete,false);
+  assert.equal(merged[kind].items.length,M.MAX_ITEMS);
+  assert.ok(merged[kind].items.every((x,i)=>x.appid===i+1));
+ }
+ assert.equal(merged.owned.items[0].playtimeMinutes,7);
+ assert.equal(merged.owned.items[20000].playtimeMinutes,0);
+ assert.equal(merged.owned.items[20001].playtimeMinutes,null);
+ assert.equal(merged.wishlist.items[20000].priority,3);
+ assert.equal(JSON.stringify(old),before);
+ assert.equal(JSON.stringify(next),nextBefore);
+ const different=M.merge(old,{...next,steamId:'76561198000000002'});
+ assert.equal(different.owned.items.length,30000);
+ assert.equal(different.owned.items[0].appid,20001);
+ const complete=M.merge(old,{...next,owned:{...next.owned,complete:true}});
+ assert.equal(complete.owned.items.length,30000);
+ assert.equal(complete.owned.complete,true);
+ const unavailable=M.merge(old,{...next,owned:{status:'unavailable',message:'private',complete:false,items:[]}});
+ assert.equal(unavailable.owned.stale,true);
+ assert.equal(unavailable.owned.items.length,30000);
+ assert.equal(unavailable.owned.complete,true);
+});
+
+test('Partial refresh refuses unique union beyond cap and preserves validation and input data',()=>{
+ const max=M.MAX_ITEMS;
+ const old=base({owned:ok(Array.from({length:max},(_,i)=>i+1))});
+ const before=JSON.stringify(old);
+ const extra=base({owned:{...ok([max+1]),complete:false}});
+ assert.throws(()=>M.merge(old,extra),/Expected a bounded list/);
+ assert.equal(JSON.stringify(old),before);
+ const overlapping=base({owned:{...ok([{appid:max,playtimeMinutes:0}]),complete:false}});
+ assert.equal(M.merge(old,overlapping).owned.items[max-1].playtimeMinutes,0);
+ assert.throws(()=>M.items(new Array(max+1).fill(1),'owned'),/Expected a bounded list/);
+ const invalid={...overlapping,owned:{...overlapping.owned,items:[{appid:1,playtimeMinutes:-1}]}};
+ assert.throws(()=>M.merge(old,invalid),/Invalid playtime/);
+ assert.equal(JSON.stringify(old),before);
+});
