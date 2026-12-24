@@ -2,8 +2,14 @@
 import re,urllib.parse
 
 def canonical_listing(url):
-    p=urllib.parse.urlsplit(url)
+    if not isinstance(url,str) or any(ord(char)<32 or char.isspace() or char=='\\' for char in url):return None
+    try:
+        p=urllib.parse.urlsplit(url)
+        port=p.port
+    except ValueError:return None
     if p.scheme!='https' or not p.hostname or p.username or p.password:return None
+    # Public storefront normalization must not redirect a nonstandard origin.
+    if port not in (None,443) or ':' in p.hostname:return None
     host=p.hostname.lower();path=p.path.rstrip('/')
     if host.startswith('rss.') or path.endswith(('.xml','.rss')) or '/feed/' in path:return None
     if host.endswith('.itch.io'):

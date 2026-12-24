@@ -1,0 +1,26 @@
+name: Catalog source-link checks
+on:
+  pull_request:
+    paths:
+      - 'scripts/source_links.py'
+      - 'tests/test_source_links.py'
+      - '.github/workflows/source-link-checks.yml'
+permissions:
+  contents: read
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reject malformed and rewritten storefront authorities
+        run: python -m unittest discover -s tests -p test_source_links.py
+      - name: Rebuild from committed source snapshots and verify catalog
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python scripts/build.py
+          python -m unittest discover -s tests -p test_catalog.py
+          python -m unittest discover -s tests -p test_source_completion.py
